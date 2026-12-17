@@ -5,6 +5,9 @@ import "@mantine/core/styles.css";
 import "@mantine/charts/styles.css";
 import "./index.css";
 import App from "./App.tsx";
+import { startAnalytics } from "./analytics";
+
+startAnalytics("qkviz");
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
