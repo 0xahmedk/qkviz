@@ -27,8 +27,6 @@ import { TrainingLab } from "./pages/TrainingLab";
 
 // API Service
 import { checkHealth, generateNextToken } from "./services/api";
-import { ViewCounter } from "./components/ViewCounter";
-import ViewAnalytics from "./components/ViewAnalytics";
 import { TermTooltip } from "./components/TermTooltip";
 
 interface Token {
@@ -161,25 +159,6 @@ function App() {
   ]); // Explicit dependencies
 
   // 4. Effect hooks
-
-  // Inject MapMyVisitors tracking script on mount so all visitors are tracked,
-  // not just those who open the analytics modal.
-  useEffect(() => {
-    if (document.getElementById("mapmyvisitors")) return;
-    const container = document.createElement("div");
-    container.style.cssText =
-      "position:absolute;width:0;height:0;overflow:hidden;visibility:hidden";
-    document.body.appendChild(container);
-    const script = document.createElement("script");
-    script.id = "mapmyvisitors";
-    script.type = "text/javascript";
-    script.src =
-      "https://mapmyvisitors.com/map.js?cl=ffffff&w=a&t=n&d=asWChGCPZ9mTGNvJn10ctJ665yYB0i3hc-Vf_-TwD0E";
-    container.appendChild(script);
-    return () => {
-      document.body.removeChild(container);
-    };
-  }, []);
 
   // Effect for checking backend health on mount
   useEffect(() => {
@@ -719,10 +698,6 @@ function App() {
           </a>
         </Box>
 
-        <Box style={{ width: 1, height: 24, background: "#2a2a2e" }} />
-
-        <ViewCounter />
-        <ViewAnalytics />
       </Stack>
     </Container>
   );
