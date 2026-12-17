@@ -258,7 +258,7 @@ function App() {
             </Title>
             <div style={{ marginTop: "25px" }}>
               <a
-                href="https://0xahmedk.me"
+                href="https://0xahmedk.github.io/me/"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{

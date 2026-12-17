@@ -102,4 +102,4 @@ The pre-loaded model is a minimal GPT trained from scratch on Ibn Khaldun's *Al-
 
 ## Author
 
-**Ahmed Khan** — [0xahmedk.me](https://0xahmedk.me)
+**Ahmed Khan** — [0xahmedk.github.io/me](https://0xahmedk.github.io/me/)

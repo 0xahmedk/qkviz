@@ -1,14 +1,15 @@
 // API service for communicating with the QKViz backend
 
 const DEV_API_BASE_URL = "http://localhost:8000";
-const PROD_API_BASE_URL = "https://0xahmedk.me/qkviz-api";
+// Production backend address comes from VITE_API_BASE_URL at build time. Empty means
+// no backend is deployed; requests fail fast and the UI shows its offline state.
+// Never put credentials in VITE_ variables: they end up in the public bundle.
 const APP_ENV =
   import.meta.env.VITE_APP_ENV ?? import.meta.env.MODE ?? "development";
 const IS_PROD = APP_ENV === "production";
-const API_BASE_URL = IS_PROD ? PROD_API_BASE_URL : DEV_API_BASE_URL;
-console.log("API_BASE_URL", API_BASE_URL);
-const API_USERNAME = import.meta.env.VITE_API_USERNAME;
-const API_PASSWORD = import.meta.env.VITE_API_PASSWORD;
+const API_BASE_URL: string = IS_PROD
+  ? (import.meta.env.VITE_API_BASE_URL ?? "")
+  : DEV_API_BASE_URL;
 
 export interface ApiResponse<T> {
   data: T;
@@ -20,31 +21,14 @@ interface ApiErrorResponse {
   message?: string;
 }
 
-function buildAuthHeader(): Record<string, string> {
-  if (!IS_PROD) {
-    return {};
-  }
-
-  if (!API_USERNAME || !API_PASSWORD) {
-    throw new Error(
-      "Missing production API credentials. Set VITE_API_USERNAME and VITE_API_PASSWORD.",
-    );
-  }
-
-  const encoded = btoa(`${API_USERNAME}:${API_PASSWORD}`);
-  return { Authorization: `Basic ${encoded}` };
-}
-
 async function apiFetch<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<ApiResponse<T>> {
+  if (!API_BASE_URL) {
+    throw new Error("Backend not available");
+  }
   const headers = new Headers(options.headers);
-  const authHeader = buildAuthHeader();
-
-  Object.entries(authHeader).forEach(([key, value]) => {
-    headers.set(key, value);
-  });
 
   if (options.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
